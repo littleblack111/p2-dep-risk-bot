@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factory.local/contracts/spend-ledger.schema.json",
+  "title": "Global LLM Spend Ledger Response",
+  "description": "Authoritative D1 spend ledger response returned by /internal/spend/reserve and /internal/spend/status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allowed",
+    "month_utc",
+    "month_spent_usd",
+    "remaining_usd",
+    "reserved_usd"
+  ],
+  "properties": {
+    "allowed": {
+      "type": "boolean"
+    },
+    "month_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}$"
+    },
+    "day_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "budget_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "month_spent_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "remaining_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "reserved_usd": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "ReserveRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track", "est_usd"],
+      "properties": {
+        "track": {
+          "type": "string",
+          "enum": ["p1", "p2", "p3"]
+        },
+        "est_usd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "day_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    }
+  }
+}

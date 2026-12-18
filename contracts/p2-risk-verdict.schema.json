@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factory.local/contracts/p2-risk-verdict.schema.json",
+  "title": "P2 Dependency Breaking-Change Risk Verdict",
+  "description": "Structured risk evaluation verdict produced by p2-dep-risk-bot for Dependabot/Renovate PRs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "package_name",
+    "ecosystem",
+    "to_version",
+    "dependency_scope",
+    "changelog_missing",
+    "summary",
+    "callsites",
+    "llm_used",
+    "est_llm_usd",
+    "head_sha",
+    "evaluated_at"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["SAFE", "CAUTION", "BREAKING", "INFO"]
+    },
+    "package_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ecosystem": {
+      "type": "string",
+      "enum": ["npm", "pypi", "cargo", "gomod"]
+    },
+    "from_version": {
+      "type": ["string", "null"]
+    },
+    "to_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependency_scope": {
+      "type": "string",
+      "enum": ["direct", "transitive", "unknown"]
+    },
+    "changelog_missing": {
+      "type": "boolean"
+    },
+    "resolved_repo_url": {
+      "type": ["string", "null"]
+    },
+    "release_url": {
+      "type": ["string", "null"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "callsites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "snippet"],
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "snippet": { "type": "string" },
+          "matched_symbol": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "llm_used": {
+      "type": "boolean"
+    },
+    "est_llm_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "head_sha": {
+      "type": "string",
+      "minLength": 7
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "changelog_missing": { "const": true } },
+        "required": ["changelog_missing"]
+      },
+      "then": {
+        "properties": { "verdict": { "not": { "const": "SAFE" } } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "dependency_scope": { "const": "transitive" } },
+        "required": ["dependency_scope"]
+      },
+      "then": {
+        "properties": {
+          "llm_used": { "const": false },
+          "est_llm_usd": { "const": 0 }
+        }
+      }
+    }
+  ]
+}
