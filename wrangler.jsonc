@@ -7,7 +7,7 @@
     {
       "binding": "DB",
       "database_name": "p2-dep-risk-bot",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ac53648e-3df7-4160-b03a-95ca6c30db2b",
       "migrations_dir": "migrations"
     }
   ],

@@ -1,16 +1,17 @@
 {
   "name": "dep-risk-bot",
-  "description": "Evaluates Dependabot/Renovate PRs and posts a single breaking-change risk comment.",
   "url": "https://github.com/littleblack111/p2-dep-risk-bot",
-  "homepage_url": "https://github.com/littleblack111/p2-dep-risk-bot",
-  "callback_url": "https://p2-dep-risk-bot.<subdomain>.workers.dev/webhooks/github",
-  "redirect_url": "https://github.com",
-  "background_url": "https://github.com",
+  "hook_attributes": {
+    "url": "https://p2-dep-risk-bot.littleblack11111.workers.dev/webhooks/github",
+    "active": true
+  },
+  "redirect_url": "https://github.com/littleblack111/p2-dep-risk-bot",
+  "description": "Evaluates Dependabot and Renovate pull requests and posts a single sticky breaking-change risk comment.",
   "public": true,
   "default_events": ["pull_request", "marketplace_purchase"],
   "default_permissions": {
     "contents": "read",
-    "pull_requests": "write"
-  },
-  "default_actions": ["read"]
+    "issues": "write",
+    "pull_requests": "read"
+  }
 }
